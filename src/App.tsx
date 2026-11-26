@@ -102,11 +102,10 @@ export default function App() {
             activeKey={activeSpec.id}
             fadeDuration={CANVAS_FADE_DURATION}
             style={{
-              top: 16,
-              left: 16,
-              right: 16,
+              top: 0,
+              left: 0,
+              right: 0,
               bottom: 120,
-              borderRadius: "var(--canvas-radius)",
             }}
           />
         )}
