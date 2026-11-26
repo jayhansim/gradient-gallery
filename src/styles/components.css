@@ -2,7 +2,7 @@
 .menu-item {
   font-family: var(--font-serif);
   font-weight: 500;
-  font-size: 18px;
+  font-size: 17px;
   letter-spacing: -0.18px;
   line-height: 1;
   color: var(--primary);
@@ -41,7 +41,7 @@
 .counter {
   font-family: var(--font-serif);
   font-weight: 500;
-  font-size: 18px;
+  font-size: 17px;
   letter-spacing: -0.18px;
   line-height: 1;
   color: var(--tertiary);

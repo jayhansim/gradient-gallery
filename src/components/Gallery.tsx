@@ -1,6 +1,7 @@
 import { motion } from "framer-motion";
 import type { GradientSpec } from "../types";
 import GradientCanvas from "./GradientCanvas";
+import { useMediaQuery } from "../lib/useMediaQuery";
 
 interface GalleryProps {
   gradients: GradientSpec[];
@@ -19,6 +20,12 @@ const TRANSITION = { duration: 0.5, ease: "easeInOut" } as const;
  * follows once this panel has fully exited.
  */
 export default function Gallery({ gradients, onSelect, onClose }: GalleryProps) {
+  const isMobile = useMediaQuery("(max-width: 640px)");
+  // Mobile: narrow cards so ~4.5 fit across without scrolling (16px side
+  // padding + four 16px gaps; the half card hints that the strip scrolls).
+  const cardSize = isMobile
+    ? { height: "min(64vh, 560px)", width: "calc((100vw - 16px - 64px) / 4.5)" }
+    : { height: "min(64vh, 560px)", aspectRatio: "1 / 1.9" };
   return (
     <motion.div
       initial={{ opacity: 0, y: 40 }}
@@ -67,8 +74,7 @@ export default function Gallery({ gradients, onSelect, onClose }: GalleryProps) 
                 spec={spec}
                 blurScale={0.3}
                 style={{
-                  height: "min(64vh, 560px)",
-                  aspectRatio: "1 / 1.9",
+                  ...cardSize,
                   borderRadius: 8,
                   display: "flex",
                   alignItems: "center",
